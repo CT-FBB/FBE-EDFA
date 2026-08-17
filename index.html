@@ -1215,8 +1215,8 @@ body {
     </div>
   </div>
   <div class="hdr-right">
-    <a href="Device_EDFA_Summary.xlsx" download class="badge" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#34d399;text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;cursor:pointer">
-      📥 Export OLT Summary
+    <a href="Device_EDFA_Summary.csv" download class="badge" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);color:#34d399;text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;cursor:pointer">
+      📥 Export OLT Summary (CSV)
     </a>
     <a href="DVB_Subscribers_List.csv" download class="badge" style="background:rgba(6,182,212,0.15);border:1px solid rgba(6,182,212,0.4);color:#06b6d4;text-decoration:none;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;cursor:pointer">
       ⬇️ Export DVB Subscribers (CSV)
@@ -1970,7 +1970,6 @@ function renderNoTicketOLT(){
                 btn.style.cursor = 'pointer';
             }
         }
-        setTimeout(checkLocalEnv, 300);
         // --- END RUN CHECK LOGIC ---
 
         </script>
