@@ -1194,7 +1194,27 @@ body {
 <nav class="sidebar">
     <div class="sidebar-logo">⚡ <span>FBE-PMS-Monitor</span></div>
     <div class="sidebar-links">
-        <a href="index.html" id="nav-edfa" class="active">EDFA Dashboard</a>
+        <a href="index.html" id="nav-main">OLT temperature</a>
+        <a href="mismatch_dashboard.html" id="nav-mismatch">XGS mismatch</a>
+        <a href="olt_executive_dashboard.html" id="nav-executive">XGS-PON</a>
+        <a href="olt_cascade_dashboard.html" id="nav-cascade">Cascade</a>
+        <a href="olt_l2_distance_dashboard.html" id="nav-l2distance">L2 Distance</a>
+        <a href="dw_distance_dashboard.html" id="nav-dw-distance" class="sub-link">&#128300; DW Distance</a>
+        <a href="l1_rehome_dashboard.html" id="nav-l1rehome">L1 Rehome</a>
+        <a href="traffic_dashboard.html" id="nav-uplinktraffic">Uplink Traffic</a>
+        <a href="optical_dashboard.html" id="nav-optical">Optical</a>
+        <a href="pon_traffic_dashboard.html" id="nav-pontraffic">PON Traffic</a>
+        <a href="inventory_movement_dashboard.html" id="nav-inventory">Inventory</a>
+        <a href="tvs_edfa_dashboard.html" id="nav-edfa" class="active">EDFA</a>
+        <a href="swap_olt_dashboard.html" id="nav-swap">SwapOLT</a>
+        <a href="uplink_instability_dashboard.html" id="nav-instability">Flapping</a>
+        <a href="uplink_instability_trend_dashboard.html" id="nav-instability-trend" class="sub-link">&#128300; Flapping Trends</a>
+        <a href="simplex_dashboard.html" id="nav-simplex">Simplex</a>
+        <a href="single_board_dashboard.html" id="nav-control-board">Control card</a>
+        <a href="xgs_upgrade_dashboard.html" id="nav-xgs-upgrade">HiSpeedPack</a>
+        <a href="xgs_readiness_dashboard.html" id="nav-xgs-readiness" class="sub-link">&#128300; XGS Readiness</a>
+        <a href="pon_sfp_audit_dashboard.html" id="nav-pon-sfp">PON SFP Audit</a>
+        <a href="olt_onu_dashboard.html" id="nav-olt-onu">OLT-ONU</a>
     </div>
     <button id="runCheckBtn" style="display:none; background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.35); color:#f59e0b; font-weight:600; cursor:pointer; padding:10px 16px; border-radius:8px; font-family:'Outfit',sans-serif; margin:12px 16px 8px; width:calc(100% - 32px); text-align:center; font-size:0.85rem;" onclick="triggerRunCheck()">⚡ RUN-CHECK</button>
 </nav>
@@ -1287,21 +1307,21 @@ body {
       <table>
         <thead><tr>
           <th>#</th>
-          <th onclick="setSort('olt', this, 'olt')">OLT Name</th>
-          <th onclick="setSort('vendor', this, 'olt')">Vendor</th>
-          <th onclick="setSort('olt_type', this, 'olt')">OLT Type</th>
-          <th onclick="setSort('province', this, 'olt')">Province</th>
-          <th onclick="setSort('region', this, 'olt')">Region</th>
-          <th class="r" onclick="setSort('has_edfa_onu', this, 'olt')">EDFA Status</th>
-          <th class="r" title="PON Ports มี EDFA ONU" onclick="setSort('edfa_ports', this, 'olt')">⚡ Ports</th>
-          <th class="r" onclick="setSort('l1_count', this, 'olt')">L1</th>
-          <th class="r" style="color:var(--dvb)" onclick="setSort('DVB', this, 'olt')">DVB 📡</th>
-          <th class="r" style="color:var(--stb)" onclick="setSort('STB', this, 'olt')">STB</th>
-          <th class="r" style="color:var(--ott)" onclick="setSort('OTT', this, 'olt')">OTT</th>
-          <th class="r" style="color:var(--muted)" onclick="setSort('NO_TVS', this, 'olt')">HSI(No TVS)</th>
-          <th class="r" onclick="setSort('TOTAL', this, 'olt')">True Total</th>
-          <th class="r" style="color:#ef4444" title="TVS Fault Tickets" onclick="setSort('TVS_TICKETS', this, 'olt')">Tickets ⚠️</th>
-          <th class="r" onclick="setSort('DVB_PCT', this, 'olt')">DVB%</th>
+          <th>OLT Name</th>
+          <th>Vendor</th>
+          <th>OLT Type</th>
+          <th>Province</th>
+          <th>Region</th>
+          <th class="r">EDFA Status</th>
+          <th class="r" title="PON Ports มี EDFA ONU">⚡ Ports</th>
+          <th class="r">L1</th>
+          <th class="r" style="color:var(--dvb)">DVB 📡</th>
+          <th class="r" style="color:var(--stb)">STB</th>
+          <th class="r" style="color:var(--ott)">OTT</th>
+          <th class="r" style="color:var(--muted)">HSI(No TVS)</th>
+          <th class="r">True Total</th>
+          <th class="r" style="color:#ef4444" title="TVS Fault Tickets">Tickets ⚠️</th>
+          <th class="r">DVB%</th>
           <th style="min-width:100px">Mix</th>
         </tr></thead>
         <tbody id="oltTbody"></tbody>
@@ -1319,18 +1339,12 @@ body {
     <div class="tbl-wrap">
       <table>
         <thead><tr>
-          <th>#</th>
-          <th onclick="setSort('olt', this, 'port')">OLT</th>
-          <th onclick="setSort('gpon', this, 'port')">PON Port</th>
-          <th onclick="setSort('vendor', this, 'port')">Vendor</th>
-          <th onclick="setSort('olt_type', this, 'port')">OLT Type</th>
-          <th onclick="setSort('province', this, 'port')">Province</th>
-          <th class="r" onclick="setSort('l1_count', this, 'port')">L1</th>
-          <th class="r" style="color:var(--dvb)" onclick="setSort('DVB', this, 'port')">DVB 📡</th>
-          <th class="r" style="color:var(--stb)" onclick="setSort('STB', this, 'port')">STB</th>
-          <th class="r" style="color:var(--ott)" onclick="setSort('OTT', this, 'port')">OTT</th>
-          <th class="r" onclick="setSort('TOTAL', this, 'port')">Total</th>
-          <th class="r" onclick="setSort('DVB_PCT', this, 'port')">DVB%</th>
+          <th>#</th><th>OLT</th><th>PON Port</th><th>Vendor</th><th>OLT Type</th>
+          <th>Province</th><th class="r">L1</th>
+          <th class="r" style="color:var(--dvb)">DVB 📡</th>
+          <th class="r" style="color:var(--stb)">STB</th>
+          <th class="r" style="color:var(--ott)">OTT</th>
+          <th class="r">Total</th><th class="r">DVB%</th>
           <th style="min-width:100px">Mix</th>
         </tr></thead>
         <tbody id="portTbody"></tbody>
@@ -1349,14 +1363,14 @@ body {
       <table>
         <thead><tr>
           <th>#</th>
-          <th onclick="setSort('olt', this, 'noticket')">OLT Name</th>
-          <th onclick="setSort('vendor', this, 'noticket')">Vendor</th>
-          <th onclick="setSort('province', this, 'noticket')">Province</th>
-          <th class="r" onclick="setSort('edfa_ports', this, 'noticket')">⚡ EDFA Ports</th>
-          <th class="r" onclick="setSort('l1_count', this, 'noticket')">L1</th>
-          <th class="r" style="color:var(--dvb)" onclick="setSort('DVB', this, 'noticket')">DVB 📡</th>
-          <th class="r" onclick="setSort('TOTAL', this, 'noticket')">Total ONU</th>
-          <th class="r" onclick="setSort('TVS_TICKETS', this, 'noticket')">Tickets ⚠️</th>
+          <th>OLT Name</th>
+          <th>Vendor</th>
+          <th>Province</th>
+          <th class="r">⚡ EDFA Ports</th>
+          <th class="r">L1</th>
+          <th class="r" style="color:var(--dvb)">DVB 📡</th>
+          <th class="r">Total ONU</th>
+          <th class="r">Tickets ⚠️</th>
         </tr></thead>
         <tbody id="noTicketTbody"></tbody>
       </table>
@@ -1371,12 +1385,7 @@ body {
 </div>
 
 <script>
-let G=null, oltEdfaFilter='ALL';
-let sortConfig = {
-  olt: { key: 'DVB', order: -1 },
-  port: { key: 'DVB', order: -1 },
-  noticket: { key: 'DVB', order: -1 }
-};
+let G=null, oltEdfaFilter='ALL', oltSortKey='DVB';
 
 fetch('tvs_edfa_analysis.json?t=' + new Date().getTime())
   .then(r=>{if(!r.ok)throw r.status;return r.json()})
@@ -1580,35 +1589,11 @@ function filterEDFA(v,btn){
   btn.classList.add('on');
   renderOLT();
 }
-function setSort(k, btn, tableId = 'olt'){
-  if(sortConfig[tableId].key === k) sortConfig[tableId].order *= -1;
-  else { sortConfig[tableId].key = k; sortConfig[tableId].order = -1; }
-  
-  if (btn && btn.tagName === 'TH') {
-    const tr = btn.parentElement;
-    tr.querySelectorAll('th').forEach(th => th.classList.remove('sort-asc', 'sort-desc'));
-    btn.classList.add(sortConfig[tableId].order === 1 ? 'sort-asc' : 'sort-desc');
-  } else if (btn) {
-    document.querySelectorAll('.ctrl .ftab, [onclick^="setSort"]').forEach(b=>{
-      if(b.tagName === 'BUTTON' && b.classList && (!b.getAttribute('onclick') || !b.getAttribute('onclick').includes('filterEDFA'))) b.classList.remove('on');
-    });
-    btn.classList.add('on');
-  }
-  
-  if (tableId === 'olt') renderOLT();
-  else if (tableId === 'port') renderPort();
-  else if (tableId === 'noticket') renderNoTicketOLT();
-}
-
-function doSort(rows, tableId) {
-  const cfg = sortConfig[tableId];
-  rows.sort((a,b) => {
-    let vA = a[cfg.key], vB = b[cfg.key];
-    if (vA === undefined || vA === null) vA = '';
-    if (vB === undefined || vB === null) vB = '';
-    if (typeof vA === 'string' && typeof vB === 'string') return vA.localeCompare(vB) * cfg.order;
-    return (vA > vB ? 1 : vA < vB ? -1 : 0) * cfg.order;
-  });
+function setSort(k,btn){
+  oltSortKey=k;
+  document.querySelectorAll('[onclick^="setSort"]').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderOLT();
 }
 
 function renderOLT(){
@@ -1625,7 +1610,7 @@ function renderOLT(){
     return true;
   });
   if(oltTypeFilter) rows=rows.filter(r=>r.olt_type===oltTypeFilter);
-  doSort(rows, 'olt');
+  rows.sort((a,b)=>b[oltSortKey]-a[oltSortKey]);
   const top=rows.slice(0,300);
   document.getElementById('oltCount').textContent=
     `แสดง ${top.length.toLocaleString()} จาก ${rows.length.toLocaleString()} OLT (Master: ${G.kpis.total_master_olts.toLocaleString()})`;
@@ -1672,10 +1657,9 @@ function renderOLT(){
 function renderPort(){
   if(!G)return;
   const q=document.getElementById('portSrch').value.toLowerCase();
-  let rows=[...G.by_port]
-    .filter(r=>r.olt.toLowerCase().includes(q)||r.gpon.toLowerCase().includes(q)||(r.province||'').toLowerCase().includes(q));
-  doSort(rows, 'port');
-  rows = rows.slice(0,200);
+  const rows=[...G.by_port]
+    .filter(r=>r.olt.toLowerCase().includes(q)||r.gpon.toLowerCase().includes(q)||(r.province||'').toLowerCase().includes(q))
+    .slice(0,200);
   document.getElementById('portCount').textContent=`แสดง ${rows.length} port แรก (sort by DVB)`;
   document.getElementById('portTbody').innerHTML=rows.map((r,i)=>{
     const t=r.TOTAL;
@@ -1922,7 +1906,8 @@ function renderNoTicketOLT(){
     return sq;
   });
   
-  doSort(rows, 'noticket');
+  // Sort by DVB highest first
+  rows.sort((a,b) => b.DVB - a.DVB);
   
   document.getElementById('noTicketCount').textContent = `พบ ${rows.length} OLT ที่มี EDFA แต่ไม่มี Ticket แจ้งเสียเลย (sort by DVB)`;
   document.getElementById('noTicketTbody').innerHTML = rows.map((r,i) => {
@@ -1939,6 +1924,12 @@ function renderNoTicketOLT(){
     </tr>`;
   }).join('');
 }
+        
+        
+
+        
+        
+
         
         
 
